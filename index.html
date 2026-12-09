@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Visa Agentic Commerce · Local E2E Lab</title>
+  <style>
+    :root{--ink:#172b4d;--sub:#5e6c84;--line:#dfe4ec;--paper:#f6f8fb;--white:#fff;--blue:#635bff;--blue-dark:#3f38c9;--cyan:#00a4bd;--green:#087e5b;--green-bg:#e8f7f1;--amber:#9a6400;--amber-bg:#fff6df;--red:#b42336;--red-bg:#fff0f1;--shadow:0 12px 32px rgba(23,43,77,.07);--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select,input{font:inherit}button{cursor:pointer}.topbar{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,54px);position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.3px}.brand-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;color:#fff;background:var(--blue);font-size:12px;font-weight:850}.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 10px;background:#edf0ff;color:#4e48ca;font-size:11px;font-weight:750;letter-spacing:.04em}.dot{width:7px;height:7px;border-radius:50%;background:#32b583}.wrap{max-width:1450px;margin:0 auto;padding:34px clamp(16px,4vw,54px) 55px}.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:22px;margin-bottom:24px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}h1{font-size:32px;line-height:1.15;letter-spacing:-1.1px;margin:8px 0 8px}.hero p{margin:0;color:var(--sub);max-width:810px;font-size:15px}.hero-actions{display:flex;gap:8px;flex-shrink:0}.button{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:11px 16px;font-weight:700;box-shadow:0 3px 8px #635bff33}.button:hover{background:var(--blue-dark)}.button:disabled{opacity:.55;cursor:wait}.button.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.button.secondary:hover{background:#f2f4f8}.notice{border:1px solid #f0d696;background:var(--amber-bg);color:#684b0f;padding:12px 15px;border-radius:11px;margin:18px 0 23px;font-size:12px}.notice strong{color:#5d4207}.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.controls{padding:19px;position:sticky;top:78px}.panel-title{font-size:14px;font-weight:800;letter-spacing:-.2px;margin:0 0 15px}.field{display:grid;gap:6px;margin:0 0 14px}.field label{font-size:11px;color:#44546f;font-weight:750}.field select{height:39px;border:1px solid #cbd3df;border-radius:8px;background:#fff;padding:0 10px;color:var(--ink)}.check{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#44546f;margin:13px 0}.check input{margin-top:3px;accent-color:var(--blue)}.controls .button{width:100%;margin-top:6px}.live{font-size:11px;color:var(--sub);padding-top:12px;line-height:1.5}.status{border-radius:10px;padding:12px 14px;margin:0 0 15px;font-weight:700}.status.ready{background:#eef1ff;color:#4f48c8}.status.success{background:var(--green-bg);color:var(--green)}.status.fail{background:var(--red-bg);color:var(--red)}.status.warn{background:var(--amber-bg);color:var(--amber)}.status small{display:block;font-weight:500;opacity:.82;margin-top:3px}.main{min-width:0}.actors{display:grid;grid-template-columns:repeat(6,minmax(100px,1fr));gap:7px;padding:15px;margin-bottom:14px}.actor{min-height:56px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}.actor b{display:block;font-size:11px;line-height:1.25}.actor span{font-size:9px;color:var(--sub)}.actor.active{border-color:#a8a2ff;background:#f3f2ff;box-shadow:inset 0 0 0 1px #a8a2ff}.timeline{padding:17px}.timeline-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.timeline-head h2{font-size:15px;margin:0}.timeline-head span{font-size:10px;color:var(--sub)}.empty{padding:46px 16px;text-align:center;color:#718096;border:1px dashed var(--line);border-radius:11px}.empty b{display:block;color:#344563;margin-bottom:5px}.event{border:1px solid var(--line);border-radius:12px;margin:9px 0;overflow:hidden;background:#fff}.event[open]{box-shadow:0 5px 16px #172b4d0b}.event summary{list-style:none;padding:12px 13px;display:grid;grid-template-columns:24px minmax(120px,1fr) auto;gap:9px;align-items:center;cursor:pointer}.event summary::-webkit-details-marker{display:none}.event summary:after{content:'＋';color:#8993a5;font-size:16px}.event[open] summary:after{content:'−'}.num{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#eef0ff;color:var(--blue);font-size:10px;font-weight:800}.event-title{font-size:12px;font-weight:750}.event-sub{font-size:10px;color:var(--sub);margin-top:2px}.badge{font-size:9px;font-weight:800;text-transform:uppercase;border-radius:999px;padding:4px 8px;background:var(--green-bg);color:var(--green);white-space:nowrap}.badge.blocked,.badge.failed,.badge.declined{background:var(--red-bg);color:var(--red)}.badge.illustrative,.badge.sent,.badge.not-required-in-scenario{background:var(--amber-bg);color:var(--amber)}.event-body{border-top:1px solid var(--line);padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.message-card{min-width:0}.message-card h3{margin:0 0 5px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#52637d}.message-card pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fb;padding:9px;border-radius:8px;font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#253858}.meaning{grid-column:1/-1;color:var(--sub);font-size:11px;border-top:1px solid #edf0f4;padding-top:9px}.legend{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0;color:var(--sub);font-size:10px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:8px;height:8px;border-radius:50%;background:var(--green)}.legend .yellow{background:#e2a72e}.legend .red{background:#dd5362}.footer{margin-top:17px;color:#697a92;font-size:10px;display:flex;justify-content:space-between;gap:12px}.footer a{color:var(--blue)}.hidden{display:none!important}@media(max-width:980px){.layout{grid-template-columns:1fr}.controls{position:static}.actors{grid-template-columns:repeat(3,1fr)}.hero{flex-direction:column}.hero-actions{width:100%}}@media(max-width:560px){h1{font-size:26px}.actors{grid-template-columns:repeat(2,1fr)}.event-body{grid-template-columns:1fr}.meaning{grid-column:auto}.event summary{grid-template-columns:24px minmax(80px,1fr) auto}.footer{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><div class="brand-mark">V</div><span>Agentic Commerce Lab</span><span class="pill">LOCAL E2E</span></div>
+    <span class="pill"><i class="dot"></i> Mock · no external calls</span>
+  </div>
+  <main class="wrap">
+    <section class="hero">
+      <div><div class="eyebrow">Visa · TAP-style acceptance flow</div><h1>Da agente verificato a esito di pagamento</h1><p>Esplora i passaggi tra agent, merchant, CDN, PSP/acquirer, circuito e issuer. La timeline mostra request, response e responsabilità di ogni componente.</p></div>
+      <div class="hero-actions"><button class="button secondary" id="reset">Reset demo</button></div>
+    </section>
+    <div class="notice"><strong>Ambiente didattico isolato.</strong> La demo usa gli header HTTP Signature-Input/Signature TAP (RFC 9421), i tag agent-browser-auth/agent-payer-auth e un Agentic Payment Container firmato con Ed25519. Il key store/VDP e il pagamento sono mock locali: nessuna chiamata Visa o Nexi, nessun PAN, CVV o dato reale.</div>
+    <div class="layout">
+      <aside class="panel controls">
+        <h2 class="panel-title">Configura il percorso</h2>
+        <div class="field"><label for="scenario">Richiesta agente</label><select id="scenario">
+          <option value="trusted">Agente registrato · intento purchase</option>
+          <option value="unknown">Agente non registrato</option>
+          <option value="tampered">Richiesta alterata dopo la firma</option>
+          <option value="browse">Intento browse · niente acquisto</option>
+        </select></div>
+        <div class="field"><label for="credentialMode">Payment information</label><select id="credentialMode">
+          <option value="form_fill_hash_demo">Form-fill + hash integrità demo</option>
+          <option value="encrypted_payment_object_demo">Payment Object cifrato demo</option>
+        </select></div>
+        <div class="field"><label for="authentication">Autenticazione titolare</label><select id="authentication">
+          <option value="completed">Challenge 3DS/Passkey simulata · successo</option>
+          <option value="failed">Challenge simulata · fallimento</option>
+          <option value="not_required">Nessuna challenge in questo scenario</option>
+        </select></div>
+        <div class="field"><label for="issuerDecision">Esito finanziario issuer (mock)</label><select id="issuerDecision">
+          <option value="approve">Autorizza</option>
+          <option value="decline">Rifiuta</option>
+        </select></div>
+        <label class="check"><input type="checkbox" id="consent" checked><span>Il titolare conferma l'ordine demo di <b>€ 42,00</b>.</span></label>
+        <label class="check"><input type="checkbox" id="recognition"><span>Includi riferimento consumatore pseudonimo, solo per illustrare il riconoscimento opzionale.</span></label>
+        <button class="button" id="run">Esegui il flusso E2E</button>
+        <div class="live" id="live">Connessione ai due servizi locali in verifica…</div>
+      </aside>
+      <section class="main">
+        <div class="panel actors" id="actors">
+          <div class="actor" data-actor="agent"><b>Agent</b><span>identità · intento</span></div>
+          <div class="actor" data-actor="edge"><b>Visa Directory / CDN</b><span>mock trust gate</span></div>
+          <div class="actor" data-actor="merchant"><b>Merchant</b><span>checkout · consenso</span></div>
+          <div class="actor" data-actor="credential"><b>Credential Provider</b><span>token sintetico</span></div>
+          <div class="actor" data-actor="psp"><b>PSP / Acquirer</b><span>MCP mock locale</span></div>
+          <div class="actor" data-actor="issuer"><b>Visa / Issuer</b><span>routing · esito mock</span></div>
+        </div>
+        <div class="panel timeline">
+          <div class="timeline-head"><h2>Messaggi applicativi end-to-end</h2><span id="flowState">In attesa di avvio</span></div>
+          <div class="empty" id="empty"><b>Pronto per la demo</b>Seleziona un ramo e avvia. Apri ogni passaggio per leggere request, response e significato.</div>
+          <div id="events"></div>
+          <div class="legend"><span><i></i>verificato / completato</span><span><i class="yellow"></i>mock / illustrativo</span><span><i class="red"></i>bloccato / rifiutato</span></div>
+          <div class="footer"><span>Mock MCP separato: <code>visa_demo_authorize</code> · Streamable HTTP</span><span>Solo loopback · nessun addebito</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const enc = new TextEncoder();
+    const DEMO_HMAC_KEY = "local-only-demo-key-never-use-in-production";
+    const DEMO_CRYPT = "SYNTHETIC-DEMO-NOT-A-REAL-CRYPTOGRAM";
+    const AMOUNT_MINOR = 4200;
+    let registeredPair, attackerPair, registeredKid, bootstrapInfo;
+    const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+    const b64u = (bytes) => b64(bytes).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+    const stable = (obj) => JSON.stringify(obj, Object.keys(obj).sort());
+    const esc = (x) => String(x).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+    const pretty = (obj) => esc(JSON.stringify(obj, null, 2));
+    const asJwk = async (pair) => crypto.subtle.exportKey("jwk", pair.publicKey);
+
+    async function init() {
+      if (!window.crypto?.subtle) throw new Error("WebCrypto non disponibile: apri la demo su localhost.");
+      registeredPair = await crypto.subtle.generateKey({name:"Ed25519"}, true, ["sign","verify"]);
+      attackerPair = await crypto.subtle.generateKey({name:"Ed25519"}, true, ["sign","verify"]);
+      registeredKid = "demo-key-" + crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+      bootstrapInfo = await fetchJSON("/api/bootstrap");
+      const registration = await postJSON("/api/registry/register", {agent_id:"agent.demo.visa", kid:registeredKid, public_jwk:await asJwk(registeredPair)});
+      if (!registration.status) throw new Error(registration.error || "Directory demo non disponibile.");
+      const keySet = await fetchJSON(`/keys?keyID=${encodeURIComponent(registeredKid)}`);
+      if (keySet.keys?.[0]?.kid !== registeredKid) throw new Error("Key lookup locale non riuscito.");
+      const health = await fetchJSON("/api/health");
+      $("live").innerHTML = `Web coordinator <b>OK</b> · directory locale <b>registrata</b> · endpoint MCP mock <b>OK</b>`;
+    }
+    async function fetchJSON(url) {
+      const res = await fetch(url, {cache:"no-store"});
+      if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+      return res.json();
+    }
+    async function postJSON(url, body, extraHeaders={}) {
+      const res = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json", ...extraHeaders}, body:JSON.stringify(body), cache:"no-store"});
+      return res.json();
+    }
+    function tapSignatureBase(authority, path, p) {
+      const params = `("@authority" "@path");created=${p.created};expires=${p.expires};keyid="${p.keyid}";alg="Ed25519";nonce="${p.nonce}";tag="${p.tag}"`;
+      return `"@authority": ${authority}\n"@path": ${path}\n"@signature-params": ${params}`;
+    }
+    async function makeSignedRequest(scenario, orderId) {
+      const now = Math.floor(Date.now()/1000);
+      const isAttacker = scenario === "unknown";
+      const claims = {
+        intent: scenario === "browse" ? "browse" : "purchase",
+        order_id: orderId,
+        amount_minor: AMOUNT_MINOR,
+        currency: "EUR"
+      };
+      const pair = isAttacker ? attackerPair : registeredPair;
+      const kid = isAttacker ? "demo-key-unknown1" : registeredKid;
+      const p = {created:now, expires:now+90, keyid:kid, nonce:b64(crypto.getRandomValues(new Uint8Array(32))), tag:scenario === "browse" ? "agent-browser-auth" : "agent-payer-auth"};
+      const signatureInput = `sig2=("@authority" "@path");created=${p.created};expires=${p.expires};keyid="${p.keyid}";alg="Ed25519";nonce="${p.nonce}";tag="${p.tag}"`;
+      const authority = location.host, path = "/api/run";
+      let rawSignature = new Uint8Array(await crypto.subtle.sign({name:"Ed25519"}, pair.privateKey, enc.encode(tapSignatureBase(authority,path,p))));
+      if (scenario === "tampered") {
+        rawSignature[0] ^= 0x01;
+      }
+      return {signature_input:signatureInput, signature:`sig2=:${b64(rawSignature)}:`, claims, kid, nonce:p.nonce, tag:p.tag, authority, path, signature_preview:b64(rawSignature).slice(0,18)+"…"};
+    }
+    async function sha256Hex(text) {
+      return [...new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(text)))].map(x=>x.toString(16).padStart(2,"0")).join("");
+    }
+    async function paymentEnvelope(mode, orderId) {
+      const credential = {
+        token_reference:"visa-token.demo.4242",
+        synthetic_cryptogram:DEMO_CRYPT,
+        order_id:orderId,
+        amount_minor:AMOUNT_MINOR,
+        currency:"EUR"
+      };
+      if (mode === "form_fill_hash_demo") {
+        const key = await crypto.subtle.importKey("raw", enc.encode(DEMO_HMAC_KEY), {name:"HMAC",hash:"SHA-256"}, false, ["sign"]);
+        const signature = await crypto.subtle.sign("HMAC", key, enc.encode(stable(credential)));
+        return {credential_mode:mode, payment_envelope:{credential, integrity_tag:[...new Uint8Array(signature)].map(x=>x.toString(16).padStart(2,"0")).join("")}, display:{path:"Form-fill + HMAC demo", data:"token reference + marker sintetico", integrity:"HMAC SHA-256 locale verificato dal coordinator"}};
+      }
+      const publicKey = await crypto.subtle.importKey("jwk", bootstrapInfo.payment_object_demo_public_key, {name:"RSA-OAEP",hash:"SHA-256"}, false, ["encrypt"]);
+      const cipher = await crypto.subtle.encrypt({name:"RSA-OAEP"}, publicKey, enc.encode(JSON.stringify(credential)));
+      return {credential_mode:mode, payment_envelope:{ciphertext_b64:btoa(String.fromCharCode(...new Uint8Array(cipher)))}, display:{path:"Payment Object cifrato demo", data:"payload cifrato al mock locale", integrity:"RSA-OAEP / SHA-256 effimero; profilo non Visa"}};
+    }
+    async function paymentContainer(signed, payment) {
+      const unsigned = {nonce:signed.nonce, paymentCredentialsHash:{}, kid:signed.kid, alg:"Ed25519", demoMockPayment:{credential_mode:payment.credential_mode, payment_envelope:payment.payment_envelope}};
+      const signature = b64(new Uint8Array(await crypto.subtle.sign({name:"Ed25519"}, registeredPair.privateKey, enc.encode(JSON.stringify(unsigned)))));
+      return {...unsigned, signature};
+    }
+    function stateClass(status) {
+      if (["blocked","failed","declined","error","stopped-by-user"].includes(status)) return "blocked";
+      if (["illustrative","sent","not-required-in-scenario"].includes(status)) return "illustrative";
+      return "";
+    }
+    function actorFor(stage) {
+      if (["tap-edge-verification","agent-registration","intent-policy"].includes(stage)) return "edge";
+      if (["merchant-checkout","consumer-consent"].includes(stage)) return "merchant";
+      if (stage === "payment-information") return "credential";
+      if (["mcp-discovery","mcp-call","payment-credential"].includes(stage)) return "psp";
+      if (["3ds-passkey","network-routing","issuer-decision"].includes(stage)) return "issuer";
+      return "agent";
+    }
+    function renderEvents(events) {
+      $("empty").classList.add("hidden");
+      $("events").innerHTML = events.map((e,i)=>{
+        const st=stateClass(e.status);
+        const detail=`<div class="event-body"><div class="message-card"><h3>Request · ${esc(e.from)}</h3><pre>${pretty(e.request||{})}</pre></div><div class="message-card"><h3>Response · ${esc(e.to)}</h3><pre>${pretty(e.response||{})}</pre></div><div class="meaning"><b>${esc(e.transport||"")}</b><br>${esc(e.meaning||"")}</div></div>`;
+        return `<details class="event" ${i===events.length-1?"open":""}><summary><span class="num">${i+1}</span><span><span class="event-title">${esc(e.title)}</span><div class="event-sub">${esc(e.from)} → ${esc(e.to)}</div></span><span class="badge ${st}">${esc(e.status)}</span></summary>${detail}</details>`;
+      }).join("");
+      const active=new Set(events.map(e=>actorFor(e.stage)));
+      document.querySelectorAll(".actor").forEach(el=>el.classList.toggle("active",active.has(el.dataset.actor)));
+    }
+    function localEvents(signed, mode, payment, recognition) {
+      const items=[{
+        stage:"agent-registration", status:"illustrative", from:"Agent developer", to:"Visa Agentic Directory / VDP (mock)",
+        transport:"Out-of-band setup · local memory", title:"Chiave pubblica agente registrata in directory locale",
+        request:{agent_id:"agent.demo.visa", kid:signed.kid, public_key:"Ed25519 / OKP JWK · ephemeral"},
+        response:{directory:"LOCAL MOCK", registered:signed.kid.startsWith("demo-key-unknown")?false:true},
+        meaning:"La directory Visa/VDP è simulata e isolata; non è interrogata la directory reale."
+      },{
+        stage:"agent-signature", status:"verified", from:"Agent", to:"Merchant CDN / verifier",
+        transport:"HTTP Message Signatures · RFC 9421 · Ed25519", title:"Agent firma la richiesta HTTP per il merchant",
+        request:{"Signature-Input":signed.signature_input, Signature:`sig2=:${signed.signature_preview}`, authority:signed.authority, path:signed.path, claims_demo_non_firmati:signed.claims},
+        response:{next:"merchant edge verification"},
+        meaning:"Componenti firmati: @authority e @path; parametri: created, expires, keyid, alg, nonce e tag. Usiamo keyid minuscolo come Structured Field RFC 9421; i claim e-commerce sono metadati didattici separati."
+      }];
+      if (payment) items.push({stage:"credential-preparation",status:"illustrative",from:"Credential Provider mock",to:"Merchant/PSP boundary mock",transport:"Browser WebCrypto · local only",title:`Preparazione credenziale: ${payment.display.path}`,request:{token_reference:"visa-token.demo.4242", cryptogram:"[SYNTHETIC · NOT CVV]", order_binding:"ORD-DEMO-…", protection:payment.display.integrity},response:{raw_pan_sent:false,raw_cvv_sent:false},meaning:"Tutti i valori sono sintetici. Il metodo crittografico illustrativo non va copiato in produzione."});
+      if (recognition) items.push({stage:"consumer-recognition",status:"illustrative",from:"Agent",to:"Merchant profile mock",transport:"Hash locale",title:"Preparato riferimento consumatore pseudonimo",request:{identifier_source:"consumer-demo-local", raw_identifier_shared:false},response:{sha256:"inviato solo come hash"},meaning:"Il riferimento non contiene dati di una persona e non è uno schema TAP Consumer Recognition Object."});
+      return items;
+    }
+    async function run() {
+      $("run").disabled=true; $("flowState").textContent="Flusso in esecuzione…";
+      document.querySelectorAll(".actor").forEach(el=>el.classList.remove("active"));
+      const scenario=$("scenario").value, mode=$("credentialMode").value, orderId="ORD-DEMO-"+crypto.randomUUID().replace(/-/g,"").slice(0,10).toUpperCase();
+      try {
+        const signed=await makeSignedRequest(scenario,orderId);
+        const recognition=$("recognition").checked ? await sha256Hex("consumer-demo-local-profile") : "";
+        let payment=null;
+        if ($( "consent" ).checked && scenario!=="unknown" && scenario!=="tampered" && scenario!=="browse") payment=await paymentEnvelope(mode,orderId);
+        const displayEvents=localEvents(signed,mode,payment,!!recognition);
+        renderEvents(displayEvents);
+        const container = payment ? await paymentContainer(signed,payment) : null;
+        const payload={demo_claims:signed.claims, order_id:orderId, amount_minor:AMOUNT_MINOR, user_consent:$("consent").checked,
+          agenticPaymentContainer:container, authentication_result:$("authentication").value,
+          issuer_decision:$("issuerDecision").value, consumer_reference_hash:recognition};
+        const result=await postJSON("/api/run",payload,{"Signature-Input":signed.signature_input,"Signature":signed.signature});
+        const all=[...displayEvents,...(result.events||[])];
+        renderEvents(all);
+        $("flowState").textContent=`${result.status||"COMPLETED"}${result.operation_id?" · "+result.operation_id:""}`;
+        const cls=(result.status==="AUTHORIZED")?"success":(["BLOCKED_AGENT","BLOCKED_VALIDATION","CONSENT_REQUIRED","BROWSE_ONLY","AUTHENTICATION_FAILED","DECLINED","MCP_ERROR"].includes(result.status)?"fail":"warn");
+        const status=document.createElement("div");
+        status.className=`status ${cls}`;
+        status.innerHTML=`${esc(result.status||"Errore")}${result.operation_id?` · ${esc(result.operation_id)}`:""}<small>${esc(result.mode||result.error||"Mock locale. Nessuna chiamata a Visa, Nexi o issuer reali.")}</small>`;
+        const old=document.querySelector(".status"); if(old)old.remove(); $("events").prepend(status);
+      } catch(err) {
+        $("flowState").textContent="Errore demo";
+        const status=document.createElement("div");status.className="status fail";status.innerHTML=`Errore locale<small>${esc(err?.message||err)}</small>`;$("events").prepend(status);
+      } finally { $("run").disabled=false; }
+    }
+    $("run").addEventListener("click",run);
+    $("reset").addEventListener("click",()=>{ $("events").innerHTML="";$("empty").classList.remove("hidden");$("flowState").textContent="In attesa di avvio";document.querySelectorAll(".actor").forEach(el=>el.classList.remove("active"));document.querySelector(".status")?.remove(); });
+    init().catch(err=>{ $("live").textContent=`Avvio non riuscito: ${err.message}`; $("run").disabled=true; });
+  </script>
+</body>
+</html>
